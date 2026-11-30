@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using owmq_backend.Dto.Authentication;
 using owmq_backend.Interfaces;
@@ -18,14 +19,19 @@ public class AuthenticationController : ControllerBase
 	}
 
 	[HttpPost("signup")]
-	public ActionResult<SignUpOutputDto> signup(SignUpDto signup)
+	public async Task<ActionResult<SignUpOutputDto>> signup(SignUpDto signup)
 	{
-		return _service.SignUp(signup);
+		return await _service.SignUpAsync(signup);
 	}
 
 	[HttpPost("signin")]
 	public ActionResult<SignInOutputDto> signin(SignInDto credentials)
 	{
 		return _service.SignIn(credentials);
+	}
+
+	[HttpGet("user/{id}")]
+	public ActionResult<UserInfoDto> getUserById(int id){
+		return _service.GetUserById(id);
 	}
 }
