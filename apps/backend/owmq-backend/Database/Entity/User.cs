@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 namespace owmq_backend.Database.Entity;
 
-public class User : IdentityUser<int>{ //TODO: use asp .net core identity library to trivialize signin, signup
+public class User : IdentityUser<int>{ 
 	public DateTime CreatedAt {get; set;} = DateTime.UtcNow;
 	public int GuessesTotal {get; set;} = 0;
 	public int GuessesCorrect {get; set;} = 0;

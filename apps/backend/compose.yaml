@@ -8,6 +8,9 @@ services:
     environment:
       #below is equivalent to appSettings.json <ConnectionString: "Default">
       ConnectionStrings__Default: "Host=db;Port=${POSTGRES_PORT};Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Seed__AdminCreate: "${ADMIN_CREATE}"
+      Seed__AdminEmail: "${ADMIN_EMAIL}"
+      Seed__AdminPassword: "${ADMIN_PASSWORD}"
     depends_on:
       db:
         condition: service_healthy
