@@ -1,16 +1,18 @@
+import { useState } from "react"
+import SignUp from "../components/signup/signup"
+import SignIn from "../components/signin/signin"
+
 function LandingPage(){
+    const [showSignup, setShowSignup] = useState(false)
+
+    const handleSignupToggle = () => {setShowSignup(!showSignup)}
+
     return(
         <div>
             landing page
 
             <div>
-                <span>sign in goes here</span>
-                <span>sign up redirection here</span>
-                <span>continue as guest here</span>
-            </div>
-
-            <div>
-                About: explain project details here
+                {showSignup ? <SignUp setShowSignup={handleSignupToggle}/> : <SignIn setShowSignup={handleSignupToggle}/>}
             </div>
         </div>
     )
