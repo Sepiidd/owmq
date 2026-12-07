@@ -1,5 +1,5 @@
 import SignUpToggle from "../signuptoggle"
-import { doSignUp } from "../../utils/signup/signup"
+import { doSignUp } from "../../utils/auth/signup"
 
 interface props{
     setShowSignup: () => void

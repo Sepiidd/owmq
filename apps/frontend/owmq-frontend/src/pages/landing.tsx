@@ -7,6 +7,9 @@ function LandingPage(){
 
     const handleSignupToggle = () => {setShowSignup(!showSignup)}
 
+    const backend_api = import.meta.env.VITE_API_URL
+    console.log("backend api is", backend_api)
+
     return(
         <div>
             landing page

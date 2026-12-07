@@ -18,6 +18,12 @@ builder.Services.AddDbContext<owmqDbContext>(options => options.UseNpgsql(connSt
 builder.Services
     .AddIdentity<User, IdentityRole<int>>(options => {
         options.User.RequireUniqueEmail = true;
+        options.Password.RequireDigit = false;
+        options.Password.RequireLowercase = false;
+        options.Password.RequireUppercase = false;
+        options.Password.RequireNonAlphanumeric = false;
+        options.Password.RequiredLength = 1;
+        options.Password.RequiredUniqueChars = 0;
     })
     .AddEntityFrameworkStores<owmqDbContext>()
     .AddDefaultTokenProviders(); // needed for password reset, email confirmation, 2FA
