@@ -1,0 +1,13 @@
+include:
+  - ../backend/compose.yaml
+
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+    depends_on:
+      - backend
+    ports:
+      - "2727:80"

@@ -5,7 +5,7 @@ using owmq_backend.Interfaces;
 namespace owmq_backend.Controllers;
 
 [ApiController]
-[Route("[controller]")] // route lives at controller name: /map
+[Route("api/[controller]")] // route lives at controller name: /map
 public class MapController : ControllerBase{
 
 	private readonly ILogger<AuthenticationController> _logger;

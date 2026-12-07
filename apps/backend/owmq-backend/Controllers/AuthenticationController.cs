@@ -1,11 +1,10 @@
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using owmq_backend.Dto.Authentication;
 using owmq_backend.Interfaces;
 namespace owmq_backend.Controllers;
 
 [ApiController]
-[Route("[controller]")] // route lives at controller name: /authentication
+[Route("api/[controller]")] // route lives at controller name: /authentication
 public class AuthenticationController : ControllerBase
 {
 

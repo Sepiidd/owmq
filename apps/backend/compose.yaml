@@ -37,3 +37,4 @@ services:
       start_period: 10s
 volumes:
   pgdata:
+    name: owmq_pgdata
