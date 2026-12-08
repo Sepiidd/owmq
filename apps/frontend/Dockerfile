@@ -7,9 +7,6 @@ RUN npm ci
 
 COPY owmq-frontend/ ./
 
-ARG VITE_API_URL
-ENV VITE_API_URL=$VITE_API_URL
-
 #runs typescript linter then build into dist folder
 RUN npm run build 
 

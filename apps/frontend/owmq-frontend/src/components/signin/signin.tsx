@@ -1,4 +1,5 @@
 import SignUpToggle from "../signuptoggle"
+
 interface props{
     setShowSignup: () => void
 }

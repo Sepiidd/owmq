@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using owmq_backend.Constants.Roles;
 namespace owmq_backend.Services;
 
-public class AuthenticationService : IAuthenticationService
+public class AuthService : IAuthService 
 {
 	private readonly owmqDbContext _db;
 	private readonly UserManager<User> _users; 

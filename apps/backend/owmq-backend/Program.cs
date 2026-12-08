@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using owmq_backend.Database;
@@ -14,6 +13,7 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
 //database stuff
 var connString = builder.Configuration.GetConnectionString("Default") ?? throw new InvalidOperationException("Connection String 'Default' not found...");
 builder.Services.AddDbContext<owmqDbContext>(options => options.UseNpgsql(connString));
+
 //identity library stuff
 builder.Services
     .AddIdentity<User, IdentityRole<int>>(options => {
@@ -27,9 +27,27 @@ builder.Services
     })
     .AddEntityFrameworkStores<owmqDbContext>()
     .AddDefaultTokenProviders(); // needed for password reset, email confirmation, 2FA
+//configure cookies for identity
+builder.Services.ConfigureApplicationCookie(options => {
+    options.Cookie.Name = "owmq_auth_cookie";
+    options.Cookie.SameSite = SameSiteMode.Strict;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; //NOTE: allow http locally, change to Always if deploying online
+    options.ExpireTimeSpan = TimeSpan.FromDays(14);
+    options.SlidingExpiration = true;
+
+    options.Events.OnRedirectToLogin = context => { //return error code instead of redirect
+        context.Response.StatusCode = 401;
+        return Task.CompletedTask;
+    };
+
+    options.Events.OnRedirectToAccessDenied = context => { //return error code instead of redirect
+        context.Response.StatusCode = 403;
+        return Task.CompletedTask;
+    };
+});
 
 // register custom services to handle logic for controllers
-builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IMapService, MapService>();
 
 // Add services to the container.
