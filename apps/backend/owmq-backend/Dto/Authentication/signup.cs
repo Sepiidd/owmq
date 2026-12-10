@@ -10,5 +10,4 @@ public class SignUpDto{
 
 public class SignUpOutputDto{
     public required IdentityResult result {get; set;}
-	
 }

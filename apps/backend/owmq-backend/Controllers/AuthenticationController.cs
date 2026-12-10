@@ -9,24 +9,22 @@ public class AuthenticationController : ControllerBase
 {
 
 	private readonly ILogger<AuthenticationController> _logger;
-	private readonly IAuthenticationService _service;
+	private readonly IAuthService _service;
 
-	public AuthenticationController(ILogger<AuthenticationController> logger, IAuthenticationService AuthService)
-	{
+	public AuthenticationController(ILogger<AuthenticationController> logger, IAuthService AuthService){
 		_logger = logger;
 		_service = AuthService;
 	}
 
 	[HttpPost("signup")]
-	public async Task<ActionResult<SignUpOutputDto>> signup(SignUpDto signup)
-	{
+	public async Task<ActionResult<SignUpOutputDto>> signup(SignUpDto signup){
 		return await _service.SignUpAsync(signup);
 	}
 
 	[HttpPost("signin")]
-	public ActionResult<SignInOutputDto> signin(SignInDto credentials)
-	{
-		return _service.SignIn(credentials);
+	public async Task<ActionResult<SignInOutputDto>> signin(SignInDto credentials){
+		Console.WriteLine("got to signin controller");
+		return await _service.SignInAsync(credentials);
 	}
 
 	[HttpGet("user/{id}")]
