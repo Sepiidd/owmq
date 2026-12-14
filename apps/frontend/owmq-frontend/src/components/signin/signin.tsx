@@ -1,11 +1,26 @@
 import SignUpToggle from "../signuptoggle"
 import { doSignIn } from "../../utils/auth/signin"
+import { useState, type Dispatch, type SetStateAction } from "react"
+import { useNavigate } from "react-router"
+import type { NavigateFunction } from "react-router"
+import type User from "../../types/user"
+import { useAuth } from "../../contexts/authContext"
+
 
 interface props{
     setShowSignup: () => void
 }
 
-function handleSignIn(e: React.SubmitEvent<HTMLFormElement>){
+interface handleSignInArgs{
+    e: React.SubmitEvent<HTMLFormElement>;
+    navigate: NavigateFunction;
+    setErrorText: Dispatch<SetStateAction<string>>;
+    user: User | undefined;
+    setUser: Dispatch<SetStateAction<User | undefined>> 
+
+}
+
+async function handleSignIn({e, navigate, setErrorText, user, setUser}: handleSignInArgs){
     e.preventDefault()
     const form = e.target
     const formData = new FormData(form)
@@ -13,18 +28,40 @@ function handleSignIn(e: React.SubmitEvent<HTMLFormElement>){
     const usernameEmail = formData.get("usernameEmail") as string;
     const password = formData.get("password") as string;
     const isPersistent = formData.has("isPersistent");
-    console.log("usernameEmail", usernameEmail, "password", password, "isPersistent", isPersistent)
-    doSignIn({usernameEmail: usernameEmail, password: password, isPersistent: isPersistent})
+    
+    //TODO: store result of doSignIn, if successful go to home page, otherwise display error message
+    const signinResult = await doSignIn({usernameEmail: usernameEmail, password: password, isPersistent: isPersistent}, user, setUser)
+    const signinSuccess = signinResult.success
+    const errorMessage = signinResult.errorMessage
+
+    if(signinSuccess){
+        navigate("/home")
+    }
+    else{
+        setErrorText(errorMessage)
+    }
+}
+
+function eText(error: string){
+    return(
+        <div>
+            {error}
+        </div>
+    )
 }
 
 function SignIn({setShowSignup}: props){
+    const [errorText, setErrorText] = useState<string>("") 
+    const navigate = useNavigate()
     const toggleText = "No Account? Sign Up"
+
+    const {user, setUser} = useAuth()
 
     return(
         <div>
             {/* sign in form */}
             <div>
-                <form onSubmit={handleSignIn}>
+                <form onSubmit={(e) => {handleSignIn({e, navigate, setErrorText, user, setUser})}}>
                     <div>
                         <span>Username/Email</span>
                         <input name="usernameEmail"/>
@@ -38,6 +75,7 @@ function SignIn({setShowSignup}: props){
                         <input name="isPersistent" type="checkbox"/>
                     </div>
                 </form>
+                {errorText === "" ? <span></span> : eText(errorText)}
             </div>
 
             {/* signin VS signup toggle */}
@@ -45,7 +83,7 @@ function SignIn({setShowSignup}: props){
                 <SignUpToggle setShowSignup={setShowSignup} text={toggleText}/>
             </div>
 
-            {/* skip signin/signup, enter as guest */}
+            {/* enter as guest */}
             <div>
                 'continue as guest for now' stuff goes here
             </div>

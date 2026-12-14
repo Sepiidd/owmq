@@ -12,5 +12,7 @@ public class SignInDto{
 
 public class SignInOutputDto{
     public bool success {get; set;}
+    public string? username {get; set;}
     public SignInResult? result {get; set;}
+
 }

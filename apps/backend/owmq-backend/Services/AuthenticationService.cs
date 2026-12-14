@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using owmq_backend.Constants.Roles;
 using System.Reflection.Metadata;
 using System.IO.Pipelines;
+using Microsoft.AspNetCore.Http.HttpResults;
 namespace owmq_backend.Services;
 
 public class AuthService : IAuthService 
@@ -32,9 +33,7 @@ public class AuthService : IAuthService
 		return new SignUpOutputDto {result=result};
 	}
 
-	//TODO
 	public async Task<SignInOutputDto> SignInAsync(SignInDto credentials){
-		Console.WriteLine("entered service helper function");
 	  	//get user based on email vs username first
 		string usernameEmail = credentials.usernameEmail;
 		string password = credentials.password;
@@ -47,8 +46,12 @@ public class AuthService : IAuthService
 		}
 
 	 	var result = await _signin.PasswordSignInAsync(foundUser, password, isPersistent, lockoutOnFailure);
-		Console.WriteLine("result of password signin is:", result);
-		return new SignInOutputDto {result=result, success=true};
+		return new SignInOutputDto {result=result, success=true, username=foundUser.UserName};
+	}
+
+	public async Task<SignOutOutput> SignOutAsync(){
+		await _signin.SignOutAsync();
+		return new SignOutOutput {success=true};
 	}
 
 	//TODO

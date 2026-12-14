@@ -23,8 +23,12 @@ public class AuthenticationController : ControllerBase
 
 	[HttpPost("signin")]
 	public async Task<ActionResult<SignInOutputDto>> signin(SignInDto credentials){
-		Console.WriteLine("got to signin controller");
 		return await _service.SignInAsync(credentials);
+	}
+
+	[HttpPost("signout")]
+	public async Task<ActionResult<SignOutOutput>> signout(){
+		return await _service.SignOutAsync();
 	}
 
 	[HttpGet("user/{id}")]

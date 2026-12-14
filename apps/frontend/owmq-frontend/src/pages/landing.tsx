@@ -3,7 +3,7 @@ import SignUp from "../components/signup/signup"
 import SignIn from "../components/signin/signin"
 
 function LandingPage(){
-    const [showSignup, setShowSignup] = useState(false)
+    const [showSignup, setShowSignup] = useState<boolean>(false)
 
     const handleSignupToggle = () => {setShowSignup(!showSignup)}
 
@@ -17,7 +17,6 @@ function LandingPage(){
                 <div className="">
                     {showSignup ? <SignUp setShowSignup={handleSignupToggle}/> : <SignIn setShowSignup={handleSignupToggle}/>}
                 </div>
-
             </div>
         </div>
     )
