@@ -6,5 +6,5 @@ public interface IAuthService{
     Task<SignUpOutputDto> SignUpAsync(SignUpDto SignupCredentials);
     Task<SignInOutputDto> SignInAsync(SignInDto Credentials);
     Task<SignOutOutput> SignOutAsync();
-    UserInfoDto GetUserById(int id);
+    Task<UserInfoDto> GetUserByName(string username);
 }

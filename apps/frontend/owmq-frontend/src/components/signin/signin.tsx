@@ -29,7 +29,6 @@ async function handleSignIn({e, navigate, setErrorText, user, setUser}: handleSi
     const password = formData.get("password") as string;
     const isPersistent = formData.has("isPersistent");
     
-    //TODO: store result of doSignIn, if successful go to home page, otherwise display error message
     const signinResult = await doSignIn({usernameEmail: usernameEmail, password: password, isPersistent: isPersistent}, user, setUser)
     const signinSuccess = signinResult.success
     const errorMessage = signinResult.errorMessage

@@ -31,8 +31,12 @@ public class AuthenticationController : ControllerBase
 		return await _service.SignOutAsync();
 	}
 
-	[HttpGet("user/{id}")]
-	public ActionResult<UserInfoDto> getUserById(int id){
-		return _service.GetUserById(id);
+	[HttpGet("user/{username}")]
+	public async Task<ActionResult<UserInfoDto>> getUserByName(string username){
+		UserInfoDto userInfo = await _service.GetUserByName(username);
+		if(userInfo.username is null){
+			return NotFound();
+		}
+		return Ok(userInfo);
 	}
 }

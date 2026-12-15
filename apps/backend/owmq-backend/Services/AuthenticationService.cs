@@ -55,7 +55,11 @@ public class AuthService : IAuthService
 	}
 
 	//TODO
-	public UserInfoDto GetUserById(int id){
-		return new UserInfoDto(test: "test-username");
+	public async Task<UserInfoDto> GetUserByName(string username){
+		User? foundUser = await _users.FindByNameAsync(username);
+		if(foundUser is null){
+			return new UserInfoDto {username=null};
+		}
+		return new UserInfoDto {username=foundUser.UserName};
 	}
 }
