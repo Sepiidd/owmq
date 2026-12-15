@@ -71,7 +71,12 @@ function SignIn({setShowSignup}: props){
                     </div>
                     <div>
                         <button type="submit">Sign In</button>
-                        <input name="isPersistent" type="checkbox"/>
+                        <span>
+                            <label>
+                                <input name="isPersistent" type="checkbox"/>
+                                Remember me
+                            </label>    
+                        </span>
                     </div>
                 </form>
                 {errorText === "" ? <span></span> : eText(errorText)}
