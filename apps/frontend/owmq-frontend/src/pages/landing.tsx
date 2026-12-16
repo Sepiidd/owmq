@@ -13,7 +13,7 @@ function LandingPage(){
                {text} 
             </div>
 
-            <div className="border-l-5 border-solid border-accent-default h-screen flex flex-col justify-center">
+            <div className="border-l-8 border-solid border-accent-default h-screen flex flex-col justify-center">
                 <div className="">
                     {showSignup ? <SignUp setShowSignup={handleSignupToggle}/> : <SignIn setShowSignup={handleSignupToggle}/>}
                 </div>

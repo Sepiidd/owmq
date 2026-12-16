@@ -3,9 +3,8 @@ import Navbar from "./navbar"
 
 function Layout(){
     return(
-        <div className="bg-cloudy-main">
+        <div>
             <Navbar />
-            entire layout thing here
             <Outlet />
         </div>
     )
