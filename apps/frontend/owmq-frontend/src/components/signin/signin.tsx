@@ -62,35 +62,36 @@ function SignIn({setShowSignup}: props){
             <div>
                 <form onSubmit={(e) => {handleSignIn({e, navigate, setErrorText, user, setUser})}}>
                     <div>
-                        <span>Username/Email</span>
-                        <input name="usernameEmail"/>
+                        <input name="usernameEmail" placeholder="Username/Email"/>
                     </div>
                     <div>
-                        <span>password</span>
-                        <input name="password" type="password"/>
+                        <input name="password" type="password" placeholder="Password"/>
                     </div>
-                    <div>
-                        <button type="submit">Sign In</button>
-                        <span>
-                            <label>
+                    <div className="flex-col">
+                        <button type="submit" className="hover:cursor-pointer">Sign In</button>
+                        <div>
+                            <label className="hover:cursor-pointer">
                                 <input name="isPersistent" type="checkbox"/>
                                 Remember me
                             </label>    
-                        </span>
+                        </div>
                     </div>
                 </form>
                 {errorText === "" ? <span></span> : eText(errorText)}
             </div>
 
-            {/* signin VS signup toggle */}
-            <div>
-                <SignUpToggle setShowSignup={setShowSignup} text={toggleText}/>
+            <div className="mt-5">
+                {/* signin VS signup toggle */}
+                <div>
+                    <SignUpToggle setShowSignup={setShowSignup} text={toggleText}/>
+                </div>
+
+                {/* enter as guest */}
+                <div>
+                    <button className="hover:cursor-pointer">Alternatively, Play as Guest</button>
+                </div>
             </div>
 
-            {/* enter as guest */}
-            <div>
-                'continue as guest for now' stuff goes here
-            </div>
         </div>
     )
 }

@@ -7,7 +7,7 @@ function SignUpToggle({setShowSignup, text} : props){
 
     return (
         <div>
-            <button onClick={() => {setShowSignup()}}>
+            <button onClick={() => {setShowSignup()}} className="hover:cursor-pointer">
                 {text}
             </button>
         </div>

@@ -48,7 +48,7 @@ function SignUp({setShowSignup}: props){
                         <span>password</span>
                         <input name="password" type="password"/>
                     </div>
-                    <button type="submit">Sign Up</button>
+                    <button type="submit" className="hover:cursor-pointer">Sign Up</button>
                     {success && <span>Successfully Signed Up, Heading back to Sign In...</span>}
                 </form>
             </div>

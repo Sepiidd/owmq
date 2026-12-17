@@ -11,3 +11,7 @@ services:
       - backend
     ports:
       - "2727:80"
+    volumes:
+      - type: bind
+        source: ./sample-images
+        target: /app/images
