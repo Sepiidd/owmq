@@ -1,3 +1,4 @@
+import { CornerDownLeft } from "lucide-react"
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react"
 
 interface prop{
@@ -34,10 +35,10 @@ function GameSample(p: prop){
     }, [p.map])
 
     return (
-        <div className="flex flex-col items-center">
+        <div className="flex items-center align-middle">
             <input name="guess-input" placeholder="Guess The Background Map!" value={guess ? guess : ""} onChange={(e) => {setGuess(e.currentTarget.value)}}/>
             <button onClick={() => {handleGuess(guess, map, setGuessCorrect)}} className="hover:cursor-pointer">
-                Guess!
+                <CornerDownLeft /> 
             </button>
             {guessCorrect && <CorrectGuess {...p}/>}
         </div>
