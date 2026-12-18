@@ -60,15 +60,15 @@ function SignIn({setShowSignup}: props){
         <div>
             {/* sign in form */}
             <div>
-                <form onSubmit={(e) => {handleSignIn({e, navigate, setErrorText, user, setUser})}}>
+                <form onSubmit={(e) => {handleSignIn({e, navigate, setErrorText, user, setUser})}} className="flex flex-col">
                     <div>
                         <input name="usernameEmail" placeholder="Username/Email"/>
                     </div>
                     <div>
                         <input name="password" type="password" placeholder="Password"/>
                     </div>
-                    <div className="flex-col">
-                        <button type="submit" className="hover:cursor-pointer">Sign In</button>
+                    <div className="flex flex-col items-center mt-3">
+                        <button type="submit" className="hover:cursor-pointer bg-accent-default/40 rounded-2xl p-1">Sign In</button>
                         <div>
                             <label className="hover:cursor-pointer">
                                 <input name="isPersistent" type="checkbox"/>
@@ -80,15 +80,15 @@ function SignIn({setShowSignup}: props){
                 {errorText === "" ? <span></span> : eText(errorText)}
             </div>
 
-            <div className="mt-5">
+            <div className="mt-15">
                 {/* signin VS signup toggle */}
-                <div>
+                <div className="flex flex-col items-center">
                     <SignUpToggle setShowSignup={setShowSignup} text={toggleText}/>
+                    <button className="hover:cursor-pointer">Alternatively, Play as Guest</button>
                 </div>
 
                 {/* enter as guest */}
                 <div>
-                    <button className="hover:cursor-pointer">Alternatively, Play as Guest</button>
                 </div>
             </div>
 

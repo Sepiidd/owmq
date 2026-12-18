@@ -1,4 +1,4 @@
-import { useState, type Dispatch, type SetStateAction } from "react"
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react"
 
 interface prop{
     map: string
@@ -28,9 +28,14 @@ function GameSample(p: prop){
     const [guessCorrect, setGuessCorrect] = useState<boolean>(false)
     const {map} = p
 
+    useEffect(() => {
+        setGuess(null)
+        setGuessCorrect(false)
+    }, [p.map])
+
     return (
-        <div>
-            <input name="guess-input" placeholder="Can you guess the map in the background?" onChange={(e) => {setGuess(e.currentTarget.value)}}/>
+        <div className="flex flex-col items-center">
+            <input name="guess-input" placeholder="Guess The Background Map!" value={guess ? guess : ""} onChange={(e) => {setGuess(e.currentTarget.value)}}/>
             <button onClick={() => {handleGuess(guess, map, setGuessCorrect)}} className="hover:cursor-pointer">
                 Guess!
             </button>
