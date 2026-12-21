@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using owmq_backend.Dto.Authentication;
 using owmq_backend.Interfaces;
@@ -26,6 +27,7 @@ public class AuthenticationController : ControllerBase
 		return await _service.SignInAsync(credentials);
 	}
 
+	[Authorize]
 	[HttpPost("signout")]
 	public async Task<ActionResult<SignOutOutput>> signout(){
 		return await _service.SignOutAsync();

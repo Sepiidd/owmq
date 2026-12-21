@@ -6,22 +6,14 @@ interface prop{
 }
 
 function handleGuess(guess: string|null, answer: string, setGuessCorrect: Dispatch<SetStateAction<boolean>>){
-    const correct = guess === answer
+    const clean = guess?.toLowerCase().replace(/[\s'’]/g, "")
+    const correct = clean === answer
     if(correct){
         setGuessCorrect(true)
     }
     else{
         setGuessCorrect(false)
     }
-}
-
-function CorrectGuess(p: prop){
-    const {map} = p
-    return(
-        <div>
-            Correct! {map}
-        </div>
-    )
 }
 
 function GameSample(p: prop){
@@ -36,11 +28,18 @@ function GameSample(p: prop){
 
     return (
         <div className="flex items-center align-middle">
-            <input name="guess-input" placeholder="Guess The Background Map!" value={guess ? guess : ""} onChange={(e) => {setGuess(e.currentTarget.value)}}/>
+            <input 
+            name="guess-input" 
+            placeholder="Guess The Background Map!" 
+            value={guess ? guess : ""} 
+            onChange={(e) => {setGuess(e.currentTarget.value)}}
+            onKeyDown={(e) => {if(e.key === "Enter"){handleGuess(guess, map, setGuessCorrect)}}}
+            className="placeholder:text-white/60"
+            />
             <button onClick={() => {handleGuess(guess, map, setGuessCorrect)}} className="hover:cursor-pointer">
                 <CornerDownLeft /> 
             </button>
-            {guessCorrect && <CorrectGuess {...p}/>}
+            {guessCorrect && <div>Correct!</div>}
         </div>
     )
 }

@@ -9,14 +9,14 @@ interface props{
 }
 
 interface userContext{
-    user: User | undefined
-    setUser: Dispatch<SetStateAction<User | undefined>> 
+    user: User | undefined | null
+    setUser: Dispatch<SetStateAction<User | undefined | null>> 
 }
 
-const AuthContext = createContext<userContext | undefined>(undefined)
+const AuthContext = createContext<userContext | undefined | null>(undefined)
 
 function AuthProvider(prop: props){
-    const [user, setUser] = useState<User | undefined>(undefined)
+    const [user, setUser] = useState<User | undefined | null>(undefined)
 
     return(
         <AuthContext value={{user: user, setUser: setUser}}>

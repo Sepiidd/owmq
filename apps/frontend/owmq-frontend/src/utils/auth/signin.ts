@@ -3,7 +3,7 @@ import type User from "../../types/user";
 import type { Dispatch, SetStateAction } from "react";
 import { doSignOut } from "./signout";
 
-export async function doSignIn(signInInfo: signInDto, user: User | undefined, setUser: Dispatch<SetStateAction<User | undefined>>){
+export async function doSignIn(signInInfo: signInDto, user: User | undefined | null, setUser: Dispatch<SetStateAction<User | undefined | null>>){
     const errorMessage = "We couldn't match your signin credentials. Please try again."
 
     const result = await fetch("/api/authentication/signin", {

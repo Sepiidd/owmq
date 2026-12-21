@@ -1,4 +1,4 @@
-import SignUpToggle from "../signuptoggle"
+import SignUpToggle from "../landing/signuptoggle"
 import { doSignUp } from "../../utils/auth/signup"
 import { useState } from "react"
 

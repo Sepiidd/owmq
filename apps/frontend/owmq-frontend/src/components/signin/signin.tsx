@@ -1,4 +1,4 @@
-import SignUpToggle from "../signuptoggle"
+import SignUpToggle from "../landing/signuptoggle"
 import { doSignIn } from "../../utils/auth/signin"
 import { useState, type Dispatch, type SetStateAction } from "react"
 import { useNavigate } from "react-router"
@@ -15,8 +15,8 @@ interface handleSignInArgs{
     e: React.SubmitEvent<HTMLFormElement>;
     navigate: NavigateFunction;
     setErrorText: Dispatch<SetStateAction<string>>;
-    user: User | undefined;
-    setUser: Dispatch<SetStateAction<User | undefined>> 
+    user: User | undefined | null;
+    setUser: Dispatch<SetStateAction<User | undefined | null>> 
 
 }
 

@@ -2,9 +2,9 @@ import { useState } from "react"
 import SignUp from "../components/signup/signup"
 import SignIn from "../components/signin/signin"
 import { imageMappingReverse } from "../utils/game-sample/answer-key"
-import ImageBlurred from "../components/image-blurred"
+import ImageBlurred from "../components/landing/image-blurred"
 import type { Dispatch, SetStateAction } from "react"
-import GameSample from "../components/game-sample"
+import GameSample from "../components/landing/game-sample"
 
 function selectRandomMap(){
     const optionKeys = Object.keys(imageMappingReverse)
@@ -43,10 +43,10 @@ function LandingPage(){
             </div>
 
             {/*guessing components*/}
-            <div className="flex flex-col items-center relative">
-                <div className="bg-dark-main/40 py-10 px-10 rounded-xl flex flex-col items-center gap-4 shadow-2xl">
+            <div className="flex flex-col items-center relative w-full">
+                <div className="bg-dark-main/40 rounded-t-xl flex flex-col items-center gap-4 shadow-2xl w-11/12 py-2">
                     {/* sample guessing */}
-                    <div className="flex flex-col items-center gap-2">
+                    <div className="flex items-center gap-2 sticky bottom-0">
                         <GameSample map={map}/>
                         <button onClick={() => {handleMapChange(setMap, map)}} className="hover:cursor-pointer">
                             Random Map?
