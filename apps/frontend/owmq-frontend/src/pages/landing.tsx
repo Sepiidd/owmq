@@ -5,6 +5,8 @@ import { imageMappingReverse } from "../utils/game-sample/answer-key"
 import ImageBlurred from "../components/landing/image-blurred"
 import type { Dispatch, SetStateAction } from "react"
 import GameSample from "../components/landing/game-sample"
+import { useAuth } from "../contexts/authContext"
+import { Navigate } from "react-router"
 
 function selectRandomMap(){
     const optionKeys = Object.keys(imageMappingReverse)
@@ -24,6 +26,12 @@ function handleMapChange(setMap: Dispatch<SetStateAction<string>>, map: string){
 }
 
 function LandingPage(){
+    const { user } = useAuth()
+    if(user){
+        return <Navigate to="/home" replace/>
+    }
+
+
     const [showSignup, setShowSignup] = useState<boolean>(false)
     const [map, setMap] = useState<string>(selectRandomMap)
 

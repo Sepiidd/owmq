@@ -1,4 +1,4 @@
-import { createContext, useState } from "react"
+import { createContext, useEffect, useState } from "react"
 import { useContext } from "react";
 import type User from "../types/user"
 import type { ReactNode } from "react";
@@ -17,6 +17,18 @@ const AuthContext = createContext<userContext | undefined | null>(undefined)
 
 function AuthProvider(prop: props){
     const [user, setUser] = useState<User | undefined | null>(undefined)
+
+    useEffect(() => {
+        const checkUser = async () => {
+            const response = await fetch("/api/authentication/me")
+            console.log("auth provider, response is", response)
+            if(response.ok){
+                const meUser: User = await response.json()
+                setUser(meUser)
+            }
+        }
+        checkUser()
+    }, [])
 
     return(
         <AuthContext value={{user: user, setUser: setUser}}>

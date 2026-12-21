@@ -41,4 +41,12 @@ public class AuthenticationController : ControllerBase
 		}
 		return Ok(userInfo);
 	}
+
+	[Authorize]
+	[HttpGet("me")]
+	public async Task<ActionResult<MeInfoDto>> getMe(){
+		MeInfoDto info = new MeInfoDto{username = User.Identity?.Name};
+		_logger.LogInformation("getMe called, username is {Username}", info.username);
+		return Ok(info);
+	}
 }
