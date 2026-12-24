@@ -49,6 +49,7 @@ builder.Services.ConfigureApplicationCookie(options => {
 // register custom services to handle logic for controllers
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IMapService, MapService>();
+builder.Services.AddScoped<ILobbyService, LobbyService>();
 
 // Add services to the container.
 builder.Services.AddControllers(); 

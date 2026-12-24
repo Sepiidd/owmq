@@ -4,14 +4,13 @@ import { useAuth } from "../contexts/authContext"
 function ForceAuth(){
     const {user} = useAuth()
 
-    console.log("force auth", user)
+    console.log("forceauth | user from useAuth:", user)
 
     if(user === undefined){
         return(
             <div>Loading...</div>
         )
     }
-
     if(user === null){
         return(
             <Navigate to="/" replace/>

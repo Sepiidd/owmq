@@ -21,10 +21,13 @@ function AuthProvider(prop: props){
     useEffect(() => {
         const checkUser = async () => {
             const response = await fetch("/api/authentication/me")
-            console.log("auth provider, response is", response)
+            console.log("authProvider | /api/authentication/me response:", response)
             if(response.ok){
                 const meUser: User = await response.json()
                 setUser(meUser)
+            }
+            else{
+                setUser(null)
             }
         }
         checkUser()

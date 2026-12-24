@@ -12,10 +12,10 @@ interface props{
 }
 
 interface handleSignInArgs{
-    e: React.SubmitEvent<HTMLFormElement>;
-    navigate: NavigateFunction;
-    setErrorText: Dispatch<SetStateAction<string>>;
-    user: User | undefined | null;
+    e: React.SubmitEvent<HTMLFormElement>
+    navigate: NavigateFunction
+    setErrorText: Dispatch<SetStateAction<string>>
+    user: User | undefined | null
     setUser: Dispatch<SetStateAction<User | undefined | null>> 
 
 }
@@ -25,9 +25,9 @@ async function handleSignIn({e, navigate, setErrorText, user, setUser}: handleSi
     const form = e.target
     const formData = new FormData(form)
 
-    const usernameEmail = formData.get("usernameEmail") as string;
-    const password = formData.get("password") as string;
-    const isPersistent = formData.has("isPersistent");
+    const usernameEmail = formData.get("usernameEmail") as string
+    const password = formData.get("password") as string
+    const isPersistent = formData.has("isPersistent")
     
     const signinResult = await doSignIn({usernameEmail: usernameEmail, password: password, isPersistent: isPersistent}, user, setUser)
     const signinSuccess = signinResult.success

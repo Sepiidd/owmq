@@ -25,7 +25,6 @@ export async function doSignIn(signInInfo: signInDto, user: User | undefined | n
             errorMessage: errorMessage
         })
     }
-
     const loginResult = body.result
     if(!loginResult.succeeded){
         return({
@@ -35,22 +34,13 @@ export async function doSignIn(signInInfo: signInDto, user: User | undefined | n
     }
 
     //successful login from here onwards
-    //TODO: use AuthContext in caller component to pass setAuth()
-
-
     if(user){
-        //TODO: logout of current user
         doSignOut(user, setUser)
     }
-
     const newUser : User = {
         username: username
     }
-
-    //TODO: set current user via setUser
     setUser(newUser)
-
-    console.log("successful login, setting new user:", newUser)
 
     return({
         success: true,

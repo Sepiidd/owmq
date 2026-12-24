@@ -1,5 +1,5 @@
 export interface signUpDto{
-    email: string;
-    username: string;
-    password: string;
+    email: string
+    username: string
+    password: string
 }

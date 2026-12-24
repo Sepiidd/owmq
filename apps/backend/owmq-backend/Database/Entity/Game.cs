@@ -3,6 +3,8 @@ namespace owmq_backend.Database.Entity;
 
 public class Game{
 	public int Id {get; set;}
+	public string? RoomName {get; set;}
+	public string? Password {get; set;}
 	public DateTime CreatedAt {get; set;} = DateTime.UtcNow;
 	//TODO: brainstorm more attributes and stuff
 

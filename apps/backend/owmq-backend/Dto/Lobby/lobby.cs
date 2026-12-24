@@ -1,5 +1,11 @@
 namespace owmq_backend.Dto.Lobby;
 
 public class LobbyDto{
-    public required string code {get; set;}
+    public int? code {get; set;}
+    public string? roomName {get; set;}
+}
+
+public class CreateLobby{
+    public string? roomName {get; set;}
+    public string? password {get; set;}
 }

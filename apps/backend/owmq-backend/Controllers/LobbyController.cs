@@ -20,16 +20,19 @@ public class LobbyController : ControllerBase
 
 	[Authorize]
 	[HttpPost("create")]
-	//TODO
-	public async Task<ActionResult<LobbyDto>> createLobby(){
-		return await _service.CreateLobby();
+	public async Task<ActionResult<LobbyDto>> createLobby(CreateLobby lobbyInfo){
+		return await _service.CreateLobby(lobbyInfo);
 	}
 
 	[Authorize]
-	[HttpPost("join")]
-	//TODO
-	public async Task<IActionResult> joinLobby(){
-		_service.JoinLobby();
-		return Ok();
+	[HttpGet("{id}")]
+	public async Task<ActionResult<LobbyDto>> getLobby(int id){
+		Console.WriteLine("in getlobby controller method");
+		LobbyDto lobby = await _service.GetLobby(id);
+		Console.WriteLine("after service helper, lobby is", lobby);
+		if(lobby.code is null){
+			return NotFound();
+		}
+		return Ok(lobby);
 	}
 }

@@ -8,6 +8,7 @@ import Userpage from './pages/userpage'
 import NotFound from './pages/notfound'
 import ForceAuth from './components/forceauth'
 import CreateRoom from './pages/createroom'
+import Lobby from './pages/lobby'
 
 export const router = createBrowserRouter([
   {
@@ -23,6 +24,7 @@ export const router = createBrowserRouter([
           {path: "leaderboards", element: <Leaderboards />},
           {path: "discover", element: <Discover />},
           {path: "create", element: <CreateRoom />},
+          {path: "lobby/:id", element: <Lobby />},
         ]
       },
     ]

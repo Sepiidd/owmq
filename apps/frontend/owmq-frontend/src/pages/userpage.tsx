@@ -13,10 +13,8 @@ function Userpage(){
         const func = async () => {
             const info: User | null = await getUserPublic(username!);
 
-            console.log("info is", info)
             if(!info){
                 //redirect to 404
-                console.log("no found user, redirecting")
                 navigate("/notfound")
             }
             setUserInfo(info)

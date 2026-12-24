@@ -11,9 +11,9 @@ async function handleSignUp(e: React.SubmitEvent<HTMLFormElement>, setShowSignup
     const form = e.target
     const formData = new FormData(form)
 
-    const email  = formData.get("email") as string;
-    const username = formData.get("username") as string;
-    const password = formData.get("password") as string;
+    const email  = formData.get("email") as string
+    const username = formData.get("username") as string
+    const password = formData.get("password") as string
     var result = await doSignUp({email, username, password})
     result = result.result
 
