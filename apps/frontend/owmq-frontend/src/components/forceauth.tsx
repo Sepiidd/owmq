@@ -6,7 +6,13 @@ function ForceAuth(){
 
     console.log("force auth", user)
 
-    if(!user){
+    if(user === undefined){
+        return(
+            <div>Loading...</div>
+        )
+    }
+
+    if(user === null){
         return(
             <Navigate to="/" replace/>
         )
