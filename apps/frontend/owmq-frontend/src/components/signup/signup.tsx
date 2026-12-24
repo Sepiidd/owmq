@@ -38,15 +38,15 @@ function SignUp({setShowSignup}: props){
                 <form onSubmit={(e) => {handleSignUp(e, setShowSignup, setSuccess)}}>
                     <div>
                         <span>email</span>
-                        <input name="email" />
+                        <input name="email" required/>
                     </div>
                     <div>
                         <span>username</span>
-                        <input name="username"/>
+                        <input name="username" required/>
                     </div>
                     <div>
                         <span>password</span>
-                        <input name="password" type="password"/>
+                        <input name="password" type="password" required/>
                     </div>
                     <button type="submit" className="hover:cursor-pointer">Sign Up</button>
                     {success && <span>Successfully Signed Up, Heading back to Sign In...</span>}

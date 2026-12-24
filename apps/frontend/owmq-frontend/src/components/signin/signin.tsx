@@ -62,10 +62,10 @@ function SignIn({setShowSignup}: props){
             <div>
                 <form onSubmit={(e) => {handleSignIn({e, navigate, setErrorText, user, setUser})}} className="flex flex-col">
                     <div>
-                        <input name="usernameEmail" placeholder="Username/Email"/>
+                        <input name="usernameEmail" placeholder="Username/Email" required/>
                     </div>
                     <div>
-                        <input name="password" type="password" placeholder="Password"/>
+                        <input name="password" type="password" placeholder="Password" required/>
                     </div>
                     <div className="flex flex-col items-center mt-3">
                         <button type="submit" className="hover:cursor-pointer bg-accent-default/40 rounded-2xl p-1">Sign In</button>
