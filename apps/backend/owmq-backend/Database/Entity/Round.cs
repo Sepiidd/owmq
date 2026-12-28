@@ -5,6 +5,7 @@ public class Round{
 	public int Id {get; set;}
 	public DateTime CreatedAt {get; set;} = DateTime.UtcNow;
 	//TODO: brainstorm more attributes and stuff
+	//status: ready, ongoing, ended
 
 	//a screenshot can be matched to one round, but a round only has one screenshot. one to many relationship
 	public int ScreenshotId {get; set;}
