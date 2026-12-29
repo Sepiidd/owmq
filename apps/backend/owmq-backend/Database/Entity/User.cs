@@ -9,6 +9,8 @@ public class User : IdentityUser<int>{
 	//TODO: brainstorm more attributes and stuff
 	//TODO: add user guess stats
 
+	public int? IngameId {get; set;} = null;
+	public Game? Ingame {get; set;} =  null;
 	public List<RoundGuess> Guesses {get; set;} = new List<RoundGuess>(); 
 	public List<Game> Games {get; set;} = new List<Game>(); //implicit many to many, no explicit join table (EF Core does it)
 }

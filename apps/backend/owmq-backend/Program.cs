@@ -50,6 +50,7 @@ builder.Services.ConfigureApplicationCookie(options => {
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IMapService, MapService>();
 builder.Services.AddScoped<ILobbyService, LobbyService>();
+builder.Services.AddScoped<IGameHubService, GameHubService>();
 
 // Add services to the container.
 builder.Services.AddControllers(); 
