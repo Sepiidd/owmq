@@ -5,8 +5,7 @@ using owmq_backend.Database.Entity;
 using Microsoft.AspNetCore.Identity;
 namespace owmq_backend.Services;
 
-public class GameHubService : IGameHubService
-{
+public class GameHubService : IGameHubService{
 	private readonly owmqDbContext _db;
 	private readonly UserManager<User> _users;
 
@@ -15,7 +14,15 @@ public class GameHubService : IGameHubService
 		_users = usersManager;
 	}
 
-	public async Task<JoinDto> GameJoinable(int gameId, string username){
+	public async Task<JoinDto> GameJoinable(int gameId, string? username){
+		/*
+		checks the following for user with username <username> and game given by id <gameId>: 
+			-game exists
+			-game has not ended yet
+			-user exists
+			-user is not in a game
+		if above checks pass, return successful JoinDto 
+		*/
 	 	bool joinable=false;
 
 		Game? game = await _db.FindAsync<Game>(gameId);
@@ -26,7 +33,7 @@ public class GameHubService : IGameHubService
 		if(game.status != GameStatus.ready || game.status != GameStatus.ongoing){
 			return new JoinDto{joinable=joinable, error="Game has already ended."};
 		}
-		User? user = await _users.FindByNameAsync(username);
+		User? user = username is not null ? await _users.FindByNameAsync(username) : null;
 		if(user is null){
 			return new JoinDto{joinable=joinable, error="Caller does not exist."};
 		}
@@ -39,7 +46,16 @@ public class GameHubService : IGameHubService
 		return new JoinDto{joinable=joinable, error=null};
 	}
 
-	public async Task<ActDto> GameActable(int gameId, string username){
+	public async Task<ActDto> GameActable(int gameId, string? username){
+		/*
+		checks the following for user with username <username> and game given by id <gameId>: 
+			-game exists
+			-game has not ended yet
+			-user exists
+			-user is not in a game
+			-user is not in a game different from the one found at <gameId>
+		if above checks pass, return successful ActDto
+		*/
 		bool actable = false;
 
 		Game? game = await _db.FindAsync<Game>(gameId);
@@ -50,7 +66,7 @@ public class GameHubService : IGameHubService
 		if(game.status != GameStatus.ready || game.status != GameStatus.ongoing){
 			return new ActDto{actable=actable, error="Game has already ended."};
 		}
-		User? user = await _users.FindByNameAsync(username);
+		User? user = username is not null ? await _users.FindByNameAsync(username) : null;
 		if(user is null){
 			return new ActDto{actable=actable, error="Caller does not exist."};
 		}
@@ -66,16 +82,39 @@ public class GameHubService : IGameHubService
 		return new ActDto{actable=actable, error=null};
 	}
 
-	//TODO
 	public async void JoinGame(int gameId, string username){
+		/*
+		adds user to list of users in game specified by <gameId>
+		*/
 	 	Game? game = await _db.FindAsync<Game>(gameId);
 		User? user = await _users.FindByNameAsync(username);
 		if(game is null || user is null){
-			return;
+			throw new Exception("Game or Caller Does Not Exist.");
 		}
 		game.Users.Add(user);
 		user.Ingame = game;
+		await _db.SaveChangesAsync();
+		await _users.UpdateAsync(user);
 		return;
 	}
 
+
+	public async Task<LeaveLobbyDto> LeaveGame(string? username){
+		User? user = username is not null ? await _users.FindByNameAsync(username) : null;
+		if(user is null){
+			return new LeaveLobbyDto{left=false, username=username, error="Caller does not exist."};
+		}
+		Game? game = user.Ingame;
+		if(game is null){
+			return new LeaveLobbyDto{left=false, username=username, error="Caller is not in an active game."};
+		}
+		ActDto actable = await GameActable(game.Id, username);
+		if(!actable.actable){
+			return new LeaveLobbyDto{left=false, username=username, error=actable.error};
+		}
+
+		user.Ingame = null;
+		await _users.UpdateAsync(user);
+		return new LeaveLobbyDto{left=true, username=username, code=game.Id, roomName=game.RoomName};
+	}
 }
