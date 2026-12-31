@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using owmq_backend.Database;
 using owmq_backend.Database.Entity;
+using owmq_backend.Hubs;
 using owmq_backend.Interfaces;
 using owmq_backend.Seed;
 using owmq_backend.Services;
@@ -78,5 +79,6 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<GameHub>("/hubs/game");
 
 app.Run();

@@ -1,10 +1,7 @@
-using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
-using owmq_backend.Database.Entity;
 using owmq_backend.Dto.Lobby;
 using owmq_backend.Interfaces;
-using owmq_backend.Services;
 namespace owmq_backend.Hubs;
 
 [Authorize]

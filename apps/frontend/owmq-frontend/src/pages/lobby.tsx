@@ -1,22 +1,20 @@
 import { useParams } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getLobby } from "../utils/game/room";
-import { useState } from "react";
 import type { lobby } from "../types/game/lobby";
 
 function Lobby(){
     const { id } = useParams<{id: string}>();
     const [roomInfo, setRoomInfo] = useState<lobby | null>(null);
-
+    
     useEffect(() => {
-        const func = async () => {
+        const findLobby = async () => {
             const info: lobby | null = await getLobby(Number(id));
-            console.log("info is:", info)
             if(info){
                 setRoomInfo(info)
             }
         }
-        func()
+        findLobby()
     }, [])
 
     return (
