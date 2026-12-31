@@ -14,6 +14,7 @@ public class GameHub : Hub{
     }
 
     //NOTE: user identity is also transferred via Context.User (works the same as controllers)
+    //TODO: return all people in the lobby before this user who joined
     public async Task JoinGame(int gameId){
         string? caller = Context.User?.Identity?.Name;
         JoinDto joinable = await _service.GameJoinable(gameId, caller);
