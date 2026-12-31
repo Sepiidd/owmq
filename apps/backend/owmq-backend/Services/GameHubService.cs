@@ -30,7 +30,7 @@ public class GameHubService : IGameHubService{
 			return new JoinDto{joinable=joinable, error="Game does not exist."};
 		}
 		// game has not ended yet 
-		if(game.status != GameStatus.ready || game.status != GameStatus.ongoing){
+		if(game.Status != GameStatus.ready || game.Status != GameStatus.ongoing){
 			return new JoinDto{joinable=joinable, error="Game has already ended."};
 		}
 		User? user = username is not null ? await _users.FindByNameAsync(username) : null;
@@ -63,7 +63,7 @@ public class GameHubService : IGameHubService{
 			return new ActDto{actable=actable, error="Game does not exist."};
 		}
 		// game has not ended yet 
-		if(game.status != GameStatus.ready || game.status != GameStatus.ongoing){
+		if(game.Status != GameStatus.ready || game.Status != GameStatus.ongoing){
 			return new ActDto{actable=actable, error="Game has already ended."};
 		}
 		User? user = username is not null ? await _users.FindByNameAsync(username) : null;

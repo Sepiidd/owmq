@@ -12,8 +12,8 @@ using owmq_backend.Database;
 namespace owmq_backend.Migrations
 {
     [DbContext(typeof(owmqDbContext))]
-    [Migration("20261224161950_lobby-create-attrs")]
-    partial class lobbycreateattrs
+    [Migration("20261231153747_explicit-game-users")]
+    partial class explicitgameusers
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,21 +24,6 @@ namespace owmq_backend.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
-
-            modelBuilder.Entity("GameUser", b =>
-                {
-                    b.Property<int>("GamesId")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("UsersId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("GamesId", "UsersId");
-
-                    b.HasIndex("UsersId");
-
-                    b.ToTable("GameUser");
-                });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>
                 {
@@ -183,13 +168,26 @@ namespace owmq_backend.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("CreatorId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Password")
                         .HasColumnType("text");
 
                     b.Property<string>("RoomName")
                         .HasColumnType("text");
 
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("CreatorId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Games");
                 });
@@ -241,10 +239,19 @@ namespace owmq_backend.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime>("End")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int>("GameId")
                         .HasColumnType("integer");
 
                     b.Property<int>("ScreenshotId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Start")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -347,6 +354,9 @@ namespace owmq_backend.Migrations
                     b.Property<int>("GuessesTotal")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("IngameId")
+                        .HasColumnType("integer");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("boolean");
 
@@ -382,6 +392,8 @@ namespace owmq_backend.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("IngameId");
+
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
 
@@ -390,21 +402,6 @@ namespace owmq_backend.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
-                });
-
-            modelBuilder.Entity("GameUser", b =>
-                {
-                    b.HasOne("owmq_backend.Database.Entity.Game", null)
-                        .WithMany()
-                        .HasForeignKey("GamesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("owmq_backend.Database.Entity.User", null)
-                        .WithMany()
-                        .HasForeignKey("UsersId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -458,6 +455,21 @@ namespace owmq_backend.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("owmq_backend.Database.Entity.Game", b =>
+                {
+                    b.HasOne("owmq_backend.Database.Entity.User", "Creator")
+                        .WithMany()
+                        .HasForeignKey("CreatorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("owmq_backend.Database.Entity.User", null)
+                        .WithMany("Games")
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("Creator");
+                });
+
             modelBuilder.Entity("owmq_backend.Database.Entity.Round", b =>
                 {
                     b.HasOne("owmq_backend.Database.Entity.Game", "Game")
@@ -507,9 +519,21 @@ namespace owmq_backend.Migrations
                     b.Navigation("Map");
                 });
 
+            modelBuilder.Entity("owmq_backend.Database.Entity.User", b =>
+                {
+                    b.HasOne("owmq_backend.Database.Entity.Game", "Ingame")
+                        .WithMany("Users")
+                        .HasForeignKey("IngameId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Ingame");
+                });
+
             modelBuilder.Entity("owmq_backend.Database.Entity.Game", b =>
                 {
                     b.Navigation("Rounds");
+
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("owmq_backend.Database.Entity.Map", b =>
@@ -529,6 +553,8 @@ namespace owmq_backend.Migrations
 
             modelBuilder.Entity("owmq_backend.Database.Entity.User", b =>
                 {
+                    b.Navigation("Games");
+
                     b.Navigation("Guesses");
                 });
 #pragma warning restore 612, 618

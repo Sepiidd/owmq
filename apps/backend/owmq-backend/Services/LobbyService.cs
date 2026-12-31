@@ -3,6 +3,7 @@ using owmq_backend.Database;
 using owmq_backend.Dto.Lobby;
 using owmq_backend.Database.Entity;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 namespace owmq_backend.Services;
 
 public class LobbyService : ILobbyService 
@@ -33,27 +34,16 @@ public class LobbyService : ILobbyService
 	}
 
 	public async Task<LobbyDto> GetLobby(int id){
-		Game? foundLobby = await _db.FindAsync<Game>(id);
-		Console.WriteLine("in getlobby helper, foundlobby is", foundLobby);
+		LobbyDto? foundLobby = await _db.Set<Game>()
+			.Where(g => g.Id==id)
+			.Select(g => new LobbyDto{
+				code = g.Id,
+				roomName = g.RoomName,
+				roomCreator = g.Creator.UserName
+			}).FirstOrDefaultAsync();
 		if(foundLobby is null){
 			return new LobbyDto{code=null, roomName=null};
 		}
-		return new LobbyDto{code=foundLobby.Id, roomName=foundLobby.RoomName, roomCreator=foundLobby.Creator.UserName};
-	}
-
-	public void JoinLobby(){
-	 	//TODO:
-		//given a user id or name, add them to this game's list of players
-		//set user's ingame attribute to the game they are trying to join
-		return;
-	}
-
-	public void CreateRounds(){
-		
-	}
-
-	//helper for createRounds
-	public void CreateRound(){
-		
+		return foundLobby;
 	}
 }
