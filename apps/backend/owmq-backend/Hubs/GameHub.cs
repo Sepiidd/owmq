@@ -14,25 +14,30 @@ public class GameHub : Hub{
     }
 
     //NOTE: user identity is also transferred via Context.User (works the same as controllers)
-    //TODO: return all people in the lobby before this user who joined
-    public async Task JoinGame(int gameId){
+    public async Task<JoiningGameDto?> JoinGame(int gameId){
         string? caller = Context.User?.Identity?.Name;
         JoinDto joinable = await _service.GameJoinable(gameId, caller);
         if (!joinable.joinable){
             //TODO: return error message maybe
-            return;
+            return new JoiningGameDto{error=joinable.error};
         }
         string callerReal = caller!;
 
         //add user to list of users for the given game
+        JoiningGameDto joining;
         try{
-            _service.JoinGame(gameId, callerReal);
+            joining = await _service.JoinGame(gameId, callerReal);
         }
         catch(Exception e){
             Console.WriteLine("JoinGame | Exception occurred:", e);
-            return;
+            return new JoiningGameDto{error="serverside error occurred"};
         }
+        //TODO: tell all users currently in the lobby that this user is joining
+
         await Groups.AddToGroupAsync(Context.ConnectionId, $"game-{gameId}");
+
+        //TODO: forward all game and lobby info (along with existing players) to the joining user
+        return joining;
     }
 
     //TODO
@@ -44,7 +49,13 @@ public class GameHub : Hub{
         //send roundstart event to users in hub group
     }
 
+    public override async Task OnConnectedAsync(){
+        Console.WriteLine($"USER CONNECTED WITH NAME {Context.User?.Identity?.Name}");
+        await base.OnConnectedAsync();
+    }
+
     public override async Task OnDisconnectedAsync(Exception? exception){
+        Console.WriteLine($"USER DISCONNECTED WITH NAME {Context.User?.Identity?.Name}");
         await LeaveGame();
         await base.OnDisconnectedAsync(exception);
     }
@@ -52,6 +63,7 @@ public class GameHub : Hub{
     //TODO: test and debug
     public async Task LeaveGame(){
         string? caller = Context.User?.Identity?.Name;
+        Console.WriteLine($"LeaveGame | caller name is {Context.User?.Identity?.Name}");
 
         LeaveLobbyDto didLeave;
         //set user as disconnected (Ingame attribute to null)
@@ -59,18 +71,21 @@ public class GameHub : Hub{
             didLeave = await _service.LeaveGame(caller);
         }
         catch(Exception e){
-            Console.WriteLine("LeaveGame | Exception occured:", e);
+            Console.WriteLine($"LeaveGame | Exception occured: {e}");
             return;
         }
+
         if(!didLeave.left){ //no lobby to leave
+            Console.WriteLine($"LeaveGame | no lobby to leave for caller");
             return;
         }
         int gameId = didLeave.code ?? throw new Exception("No code was returned after leaving lobby");
-        //if connection is closed, and game is not over:
+        //TODO: if connection is closed, and game is not over:
         //send message to users in hub group that this user has left
-        await Clients.Group($"game-{gameId}").SendAsync($"Left Game: {didLeave.username}");
+        await Clients.Group($"game-{gameId}").SendAsync("UserLeft", didLeave.username, didLeave.code);
         //remove user from hub group
         await Groups.RemoveFromGroupAsync(Context.ConnectionId, $"game-{didLeave.code}");
+
     }
 
     //TODO

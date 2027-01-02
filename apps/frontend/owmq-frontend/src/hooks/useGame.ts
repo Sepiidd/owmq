@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import * as signalR from "@microsoft/signalr";
 import type { Game } from "../types/game/game"
 import { sendGameJoin } from "../utils/signalr/game/send";
+import { onLobbySync, onUserLeft} from "../utils/signalr/game/reception";
 
 export function useGame(gameId: number){
     const [game, setGame] = useState<Game | null | undefined>(undefined) //we want re-renders to occur when game state updates
@@ -25,6 +26,8 @@ export function useGame(gameId: number){
         const joined = startJoin()
 
         //TODO: describe signalR connection's message handlers
+        conn.on("LobbySync", () => {onLobbySync()})
+        conn.on("UserLeft", (username: string, gameId: number) => {onUserLeft(username, gameId)})
 
         return () => {
             joined.then(() => { //ensures that startJoin() had finished running first
@@ -33,5 +36,5 @@ export function useGame(gameId: number){
         }
     }, [])
 
-    return {game, gameConn}
+    return {game, setGame, gameConn}
 }

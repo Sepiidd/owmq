@@ -8,7 +8,9 @@ function Lobby(){
     const { id } = useParams<{id: string}>();
     const [roomInfo, setRoomInfo] = useState<lobby | null>(null);
     
-    const {game, gameConn} = useGame(Number(id))
+    const {game, setGame, gameConn} = useGame(Number(id))
+
+    console.log(`Lobby.tsx | game ${game}, setGame ${setGame}, gameConn ${gameConn}`)
 
     useEffect(() => {
         const findLobby = async () => {

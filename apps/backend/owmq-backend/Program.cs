@@ -54,6 +54,7 @@ builder.Services.AddScoped<ILobbyService, LobbyService>();
 builder.Services.AddScoped<IGameHubService, GameHubService>();
 
 // Add services to the container.
+builder.Services.AddSignalR();
 builder.Services.AddControllers(); 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

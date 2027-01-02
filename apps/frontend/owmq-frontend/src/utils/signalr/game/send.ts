@@ -1,11 +1,10 @@
 import * as signalR from "@microsoft/signalr"
 
 //TODO
-export function sendGameJoin(conn: signalR.HubConnection, gameId: number){
+export async function sendGameJoin(conn: signalR.HubConnection, gameId: number){
     //send message to join a game
-    console.log(conn, gameId)
-    conn.invoke("JoinGame", gameId)
-
+    const result = await conn.invoke("JoinGame", gameId)
+    console.log("sendGameJoin | result:", result)
 }
 
 //TODO
